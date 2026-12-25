@@ -12,6 +12,10 @@ project:
     - "nakanoh"
   responsible_maintainers:
     - "nakanoh"
+
+classification:
+  arxiv:
+    - "math.CO"
   msc2020:
     - "05C05"
     - "05C69"
@@ -32,7 +36,13 @@ sources:
 
 automation:
   methods:
-    - "AI-assisted formalization and proof search (Gemini), verified with Lean 4.36.0 and Mathlib v4.36.0"
+    - method: "agent"
+      framework: "Gemini"
+      models:
+        - "Gemini"
+
+review:
+  status: "Self-reviewed; kernel-verified with Lean 4.36.0 and Mathlib v4.36.0"
 
 verification:
   scope: >-

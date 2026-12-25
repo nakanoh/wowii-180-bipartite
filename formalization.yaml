@@ -34,6 +34,20 @@ sources:
     relationship: "background"
     license: "Apache-2.0"
 
+related_formalizations:
+  - title: "google-deepmind/formal-conjectures"
+    location: "https://github.com/google-deepmind/formal-conjectures"
+    license: "Apache-2.0"
+    relationship: "statement-source"
+    note: >-
+      Reuses four Lean definitions verbatim from FormalConjecturesForMathlib
+      (SimpleGraph.distEven, SimpleGraph.Ls,
+      SimpleGraph.largestInducedBipartiteSubgraphSize, and SimpleGraph.b) and matches
+      the bipartite and tree variant statements of
+      WrittenOnTheWallII.GraphConjecture180.conjecture180. All proofs in Solution.lean
+      (leaf-absorption in a spanning tree, forest edge bound, and main theorems) are
+      newly contributed in this repository rather than taken from formal-conjectures.
+
 automation:
   methods:
     - method: "agent"

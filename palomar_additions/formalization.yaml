@@ -1,0 +1,63 @@
+schema_version: "0.4"
+
+project:
+  name: "WOWII Conjecture 180 — Bipartite Graphs and Trees"
+  description: >-
+    Unconditional Lean 4 / Mathlib (v4.36.0) proofs of two special cases of
+    Written on the Wall II, Conjecture 180 (E. DeLaVina, Conjectures of Graffiti.pc):
+    for every finite connected bipartite graph (and in particular every finite tree)
+    on at least two vertices, 1 + α(G) + max_v dist_even(v) ≤ L_s(G) + b(G).
+  license: "Apache-2.0"
+  authors:
+    - "nakanoh"
+  responsible_maintainers:
+    - "nakanoh"
+  msc2020:
+    - "05C05"
+    - "05C69"
+    - "05C35"
+
+sources:
+  - title: "Written on the Wall II, Conjectures of Graffiti.pc — Conjecture 180"
+    authors:
+      - "Ermelinda DeLaVina"
+    type: "web post"
+    location: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    relationship: "independently-proves"
+  - title: "google-deepmind/formal-conjectures (FormalConjectures/WrittenOnTheWallII/GraphConjecture180.lean)"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "background"
+    license: "Apache-2.0"
+
+automation:
+  methods:
+    - "AI-assisted formalization and proof search (Gemini), verified with Lean 4.36.0 and Mathlib v4.36.0"
+
+verification:
+  scope: >-
+    Proves WOWII Conjecture 180 for all finite connected bipartite graphs on >= 2 vertices
+    (conjecture180.variants.isBipartite) and all finite trees on >= 2 vertices
+    (conjecture180.variants.isTree). Does not prove the general non-bipartite case.
+    Definitions (SimpleGraph.distEven, SimpleGraph.Ls,
+    SimpleGraph.largestInducedBipartiteSubgraphSize, SimpleGraph.b) are copied verbatim
+    from FormalConjecturesForMathlib.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+
+declarations:
+  - lean: "WrittenOnTheWallII.GraphConjecture180.conjecture180.variants.isBipartite"
+    module: "Solution"
+    status: "proved"
+    note: "Full unconditional proof for finite connected bipartite graphs on >= 2 vertices."
+  - lean: "WrittenOnTheWallII.GraphConjecture180.conjecture180.variants.isTree"
+    module: "Solution"
+    status: "proved"
+    note: "Direct corollary of the bipartite case via IsTree.connected and IsTree.isBipartite."
+
+acknowledgements: >-
+  Lean 4 / Mathlib4 community and google-deepmind/formal-conjectures authors.

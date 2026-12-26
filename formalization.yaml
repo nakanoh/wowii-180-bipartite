@@ -35,10 +35,8 @@ sources:
     license: "Apache-2.0"
 
 related_formalizations:
-  - title: "google-deepmind/formal-conjectures"
-    location: "https://github.com/google-deepmind/formal-conjectures"
-    license: "Apache-2.0"
-    relationship: "statement-source"
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "adapts"
     note: >-
       Reuses four Lean definitions verbatim from FormalConjecturesForMathlib
       (SimpleGraph.distEven, SimpleGraph.Ls,
